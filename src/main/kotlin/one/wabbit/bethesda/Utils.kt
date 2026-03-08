@@ -44,7 +44,7 @@ internal fun RandomAccessFile.dump() {
             hex.append(String.format(" %02X ", b.toInt() and 0xFF))
         }
 
-        ascii.append(b.toChar())
+        ascii.append(b.toInt().toChar())
         if (i % 16 == 15) {
             println("${String.format("%08X", start + i - 15)}: $hex$ascii")
             hex.clear()
